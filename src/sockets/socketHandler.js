@@ -43,11 +43,14 @@ export const emitActivityUpdate = (activity, targetUserIds = []) => {
 };
 
 export const initSocketServer = (httpServer) => {
-  const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+  const allowedOrigins = [
+    process.env.CLIENT_URL || 'http://localhost:5173',
+    'https://pulseworkbackend.onrender.com',
+  ];
 
   ioInstance = new Server(httpServer, {
     cors: {
-      origin: allowedOrigin,
+      origin: allowedOrigins,
       credentials: true,
     },
   });
