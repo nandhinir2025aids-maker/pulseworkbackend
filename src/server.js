@@ -5,7 +5,7 @@ import { connectDB } from './config/db.js';
 import { initSocketServer } from './sockets/socketHandler.js';
 import logger from './utils/logger.js';
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 'https://pulseworkfrontend-fti1n85av-pulse-490f.vercel.app';
 
 const startServer = async () => {
   await connectDB();
